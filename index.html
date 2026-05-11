@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Archivio Tesi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-media" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">Archivio</p>
+          <h1>Zum Bild, das Wort.</h1>
+          <p class="intro"><em>mi ritrovai per una selva oscura</em></p>
+          <p class="intro-cite">Dante Alighieri, <em>Inferno</em>, I, 2</p>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="search-panel">
+          <div class="search-head">
+            <div>
+              <p class="section-label">Ricerca specifica</p>
+              <h2>Filtra l'archivio</h2>
+            </div>
+            <p id="status-line" class="status-line">Caricamento dell'archivio...</p>
+          </div>
+
+          <form id="filters" class="filters" autocomplete="off">
+            <label class="field field-wide">
+              <span>Cerca nel catalogo</span>
+              <input
+                id="search-input"
+                name="search"
+                type="search"
+                placeholder="Autore, titolo, relatore, corso..."
+              />
+            </label>
+
+            <label class="field">
+              <span>ID</span>
+              <input
+                id="code-input"
+                name="code"
+                type="search"
+                inputmode="numeric"
+                placeholder="Es. 12"
+              />
+            </label>
+
+            <label class="field">
+              <span>Anno</span>
+              <select id="year-select" name="year">
+                <option value="">Tutti</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Tipo di tesi</span>
+              <select id="type-select" name="type">
+                <option value="">Tutti</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Corso di laurea</span>
+              <select id="course-select" name="course">
+                <option value="">Tutti</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Relatore</span>
+              <select id="advisor-select" name="advisor">
+                <option value="">Tutti</option>
+              </select>
+            </label>
+
+            <div class="actions">
+              <button type="button" id="reset-button" class="ghost-button">
+                Azzera filtri
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="results-meta" aria-live="polite">
+          <div class="metric">
+            <span class="metric-label">Risultati</span>
+            <strong id="result-count">0</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Autori unici</span>
+            <strong id="author-count">0</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Anni presenti</span>
+            <strong id="year-count">0</strong>
+          </div>
+        </section>
+
+        <section class="results-section">
+          <div id="results" class="results-grid"></div>
+          <div id="empty-state" class="empty-state" hidden>
+            Nessun risultato con questi criteri. Prova a semplificare la ricerca
+            o a cambiare un filtro.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="card-template">
+      <article class="thesis-card">
+        <div class="card-topline">
+          <p class="card-code"></p>
+          <p class="card-year"></p>
+          <p class="card-type"></p>
+        </div>
+        <h3 class="card-title"></h3>
+        <p class="card-author"></p>
+        <dl class="card-details"></dl>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,380 @@
+:root {
+  --bg: #070707;
+  --paper: rgba(19, 19, 19, 0.88);
+  --paper-strong: #121212;
+  --ink: #f2eadf;
+  --muted: #b4a792;
+  --line: rgba(242, 234, 223, 0.12);
+  --accent: #b28d5c;
+  --accent-soft: rgba(178, 141, 92, 0.14);
+  --shadow: 0 24px 72px rgba(0, 0, 0, 0.38);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Manrope", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(178, 141, 92, 0.18), transparent 28%),
+    linear-gradient(180deg, #080808 0%, #111111 42%, #050505 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.22)),
+    url("./lololol.jpg");
+  background-position: center;
+  background-size: cover;
+  opacity: 0.12;
+  mix-blend-mode: screen;
+}
+
+.page-shell {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 32px));
+  margin: 24px auto 48px;
+}
+
+.hero {
+  min-height: 78vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+  gap: 24px;
+  align-items: end;
+}
+
+.hero-media {
+  min-height: 78vh;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.58)),
+    url("./lololol.jpg");
+  background-size: cover;
+  background-position: center top;
+  box-shadow: var(--shadow);
+}
+
+.hero-copy {
+  padding: clamp(20px, 4vw, 44px);
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.66), rgba(10, 10, 10, 0.92));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(242, 234, 223, 0.1);
+  border-radius: 8px;
+  margin-bottom: 28px;
+}
+
+.eyebrow,
+.section-label,
+.metric-label,
+.card-year,
+.card-type {
+  text-transform: uppercase;
+  letter-spacing: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+h1,
+h2,
+.card-title {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  line-height: 0.95;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(3.4rem, 8vw, 6.6rem);
+  max-width: 10ch;
+  margin-top: 12px;
+  color: #f6efe5;
+}
+
+.intro {
+  max-width: 34ch;
+  color: rgba(242, 234, 223, 0.94);
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin: 22px 0 0;
+}
+
+.intro-cite {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.content {
+  margin-top: 32px;
+}
+
+.search-panel,
+.results-meta,
+.results-section {
+  background: var(--paper);
+  border: 1px solid rgba(242, 234, 223, 0.08);
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  backdrop-filter: blur(14px);
+}
+
+.search-panel {
+  padding: 26px;
+}
+
+.search-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: end;
+  margin-bottom: 22px;
+}
+
+.search-head h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.status-line {
+  margin: 0;
+  color: var(--muted);
+  max-width: 28ch;
+  text-align: right;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  grid-column: span 3;
+  display: grid;
+  gap: 8px;
+}
+
+.field-wide {
+  grid-column: span 6;
+}
+
+.field span {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.field input,
+.field select,
+.ghost-button {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(12, 12, 12, 0.96);
+  color: var(--ink);
+  padding: 0 16px;
+  font: inherit;
+}
+
+.field input:focus,
+.field select:focus,
+.ghost-button:focus {
+  outline: 2px solid rgba(140, 106, 67, 0.2);
+  outline-offset: 2px;
+}
+
+.actions {
+  grid-column: span 3;
+  display: flex;
+  align-items: end;
+}
+
+.ghost-button {
+  cursor: pointer;
+  background: linear-gradient(180deg, #181818, #101010);
+}
+
+.results-meta {
+  margin-top: 18px;
+  padding: 18px 26px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.metric {
+  display: grid;
+  gap: 8px;
+}
+
+.metric strong {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+}
+
+.results-section {
+  margin-top: 18px;
+  padding: 22px;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.thesis-card {
+  display: grid;
+  gap: 14px;
+  min-height: 100%;
+  padding: 22px;
+  background:
+    linear-gradient(180deg, rgba(247, 240, 230, 0.98), rgba(237, 227, 214, 0.98)),
+    #f3eadf;
+  border: 1px solid rgba(91, 67, 38, 0.12);
+  border-radius: 8px;
+}
+
+.card-topline {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.card-code {
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid rgba(122, 103, 81, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 251, 245, 0.72);
+  color: #5f4a31;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.card-title {
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  line-height: 0.98;
+}
+
+.card-author {
+  margin: 0;
+  font-size: 1rem;
+  color: rgba(27, 23, 19, 0.9);
+}
+
+.thesis-card .card-year,
+.thesis-card .card-type,
+.thesis-card dt {
+  color: #7a6751;
+}
+
+.thesis-card .card-title,
+.thesis-card dd {
+  color: #1f1a15;
+}
+
+.card-details {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.card-details div {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.card-details dt {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.card-details dd {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.empty-state {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 1040px) {
+  .hero,
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-media {
+    min-height: 56vh;
+  }
+
+  .hero-copy {
+    margin-bottom: 0;
+  }
+
+  .field,
+  .field-wide,
+  .actions {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    width: min(100% - 20px, 1180px);
+    margin: 10px auto 28px;
+  }
+
+  .hero-media {
+    min-height: 48vh;
+  }
+
+  .search-panel,
+  .results-meta,
+  .results-section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .search-head,
+  .results-meta {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .status-line {
+    text-align: left;
+  }
+
+  .field,
+  .field-wide,
+  .actions {
+    grid-column: span 12;
+  }
+
+  .metric strong {
+    font-size: 2.2rem;
+  }
+}
